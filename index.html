@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regex Tester & Debugger - Free Online Tool | RegexPoint</title>
+  <meta name="description" content="Free online regex tester and debugger. Test regular expressions with real-time highlighting, match details, capture groups, replace mode, and pattern explanations. 100% client-side.">
+  <meta name="keywords" content="regex tester, regex tester online, regex checker, regular expression tester, regex101 alternative, regex debugger, regex match, regex replace, regex validator, regex tool">
+  <meta name="author" content="Point Digital Tools">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://regex-tester.pointdigital.tools/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Regex Tester & Debugger - Free Online Tool | RegexPoint">
+  <meta property="og:description" content="Test and debug regular expressions with real-time match highlighting, capture groups, replace mode, and plain-English explanations. Free, fast, private.">
+  <meta property="og:url" content="https://regex-tester.pointdigital.tools/">
+  <meta property="og:site_name" content="Point Digital Tools">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Regex Tester & Debugger - Free Online Tool">
+  <meta name="twitter:description" content="Test and debug regular expressions with real-time match highlighting, capture groups, replace mode, and plain-English explanations.">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "RegexPoint - Regex Tester & Debugger",
+    "url": "https://regex-tester.pointdigital.tools/",
+    "description": "Free online regex tester and debugger with real-time match highlighting, capture groups, replace mode, cheatsheet, and pattern explanations.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "Point Digital Tools"
+    },
+    "featureList": [
+      "Real-time Match Highlighting",
+      "Capture Group Details",
+      "Named Group Support",
+      "Regex Replace with Preview",
+      "Pattern Explanation in Plain English",
+      "Common Regex Pattern Library",
+      "Share via URL",
+      "Dark/Light Theme",
+      "100% Client-Side Processing"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is a regex tester?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A regex tester is a tool that lets you write regular expressions and test them against sample text in real time. It highlights matches, shows capture groups, and helps you debug patterns before using them in your code."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my data safe when using this regex tester?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. RegexPoint runs entirely in your browser using JavaScript. No data is sent to any server. Your patterns and test strings never leave your device."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What regex flags are supported?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "RegexPoint supports all standard JavaScript regex flags: g (global), i (case-insensitive), m (multiline), s (dotAll - dot matches newline), and u (unicode)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I share my regex with others?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Click the Share button to copy a URL that encodes your regex pattern, flags, and test string. Anyone who opens the link will see your exact setup."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does the regex replace feature work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Toggle Replace mode to enter a substitution pattern. The tool shows a live preview of the replacement result. You can use backreferences like $1, $2 for capture groups and $& for the full match."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2624738239425269" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <div class="logo">
+        <div class="logo-icon">.*</div>
+        <div>
+          <h1>Regex <span>Tester</span> & Debugger</h1>
+          <div class="tagline">Test, debug, and understand regular expressions instantly</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span style="color:var(--text-muted); font-size:0.8rem;">
+          <kbd>Ctrl</kbd>+<kbd>Enter</kbd> Test &middot; <kbd>Ctrl</kbd>+<kbd>/</kbd> Cheatsheet
+        </span>
+        <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+          <span id="themeIcon">&#127769;</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Top Ad -->
+  <div class="container">
+    <div class="ad-slot" aria-label="Advertisement">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-2624738239425269"
+           data-ad-slot=""
+           data-ad-format="horizontal"
+           data-full-width-responsive="true"></ins>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- Regex Input Bar -->
+    <div class="regex-bar">
+      <div class="regex-slash">/</div>
+      <input type="text" id="regexInput" placeholder="Enter your regex pattern..." autocomplete="off" spellcheck="false">
+      <div class="regex-slash">/</div>
+      <div class="flags-bar">
+        <button class="flag-btn active" data-flag="g" title="Global - find all matches">g</button>
+        <button class="flag-btn" data-flag="i" title="Case insensitive">i</button>
+        <button class="flag-btn" data-flag="m" title="Multiline - ^ and $ match line boundaries">m</button>
+        <button class="flag-btn" data-flag="s" title="DotAll - dot matches newline">s</button>
+        <button class="flag-btn" data-flag="u" title="Unicode">u</button>
+      </div>
+    </div>
+
+    <!-- Replace Bar -->
+    <div class="replace-bar" id="replaceBar">
+      <div class="replace-label">Replace</div>
+      <input type="text" id="replaceInput" placeholder="Substitution pattern ($1, $2, $&, ...)" autocomplete="off" spellcheck="false">
+    </div>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <button class="btn" id="replaceBtn" onclick="toggleReplace()" title="Toggle Replace Mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        Replace
+      </button>
+      <button class="btn" onclick="copyMatches()" title="Copy all matches">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        Copy Matches
+      </button>
+      <button class="btn" onclick="shareURL()" title="Copy shareable URL">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+        Share
+      </button>
+      <div class="toolbar-spacer"></div>
+      <button class="btn btn-danger" onclick="clearAll()" title="Clear everything">Clear</button>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <div class="status-item">
+        <div class="status-dot empty" id="statusDot"></div>
+        <span class="status-msg" id="statusMsg">Enter a regex pattern</span>
+      </div>
+      <div class="status-item">
+        <span id="matchCount"></span>
+      </div>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="app-layout">
+      <div class="main-col">
+        <!-- Test String Panel -->
+        <div class="test-panel">
+          <div class="panel-header">
+            <span>Test String</span>
+          </div>
+          <textarea id="testString" placeholder="Enter your test string here...&#10;&#10;Matches will be highlighted in real time as you type.&#10;&#10;Try loading a common pattern from the sidebar to get started." spellcheck="false"></textarea>
+          <div class="highlight-output" id="highlightOutput"></div>
+        </div>
+
+        <!-- Replace Preview -->
+        <div class="test-panel" id="replacePanel" style="display:none;margin-top:12px;">
+          <div class="panel-header">
+            <span>Replace Preview</span>
+            <div class="panel-header-actions">
+              <button class="btn" onclick="copyReplace()">Copy Result</button>
+            </div>
+          </div>
+          <div class="replace-output" id="replaceOutput"></div>
+        </div>
+
+        <!-- Match Details -->
+        <div class="match-panel">
+          <div class="panel-header">
+            <span>Match Details</span>
+          </div>
+          <div class="match-list" id="matchList">
+            <div style="color:var(--text-muted);font-size:0.8rem;padding:8px;">Enter a pattern to see matches</div>
+          </div>
+        </div>
+
+        <!-- Explanation -->
+        <div class="explain-panel">
+          <div class="panel-header">
+            <span>Pattern Explanation</span>
+          </div>
+          <div class="explain-content" id="explainContent">
+            <span style="color:var(--text-muted);">Enter a pattern to see explanation</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="sidebar">
+        <!-- Ad Slot Sidebar -->
+        <div class="ad-slot ad-slot-sidebar" aria-label="Advertisement">
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="ca-pub-2624738239425269"
+               data-ad-slot=""
+               data-ad-format="vertical"
+               data-full-width-responsive="false"></ins>
+        </div>
+
+        <!-- Common Patterns -->
+        <div class="patterns-panel">
+          <div class="panel-header">
+            <span>Common Patterns</span>
+          </div>
+          <div class="pattern-list" id="patternList"></div>
+        </div>
+
+        <!-- Cheatsheet -->
+        <div class="cheatsheet">
+          <button class="cheatsheet-toggle" id="cheatsheetToggle" onclick="toggleCheatsheet()">
+            <span>Quick Reference</span>
+            <span class="arrow">&#9660;</span>
+          </button>
+          <div class="cheatsheet-body" id="cheatsheetBody">
+            <div class="cheatsheet-section">
+              <h4>Character Classes</h4>
+              <table class="cheatsheet-table">
+                <tr><td>.</td><td>Any character (except newline)</td></tr>
+                <tr><td>\d</td><td>Digit (0-9)</td></tr>
+                <tr><td>\D</td><td>Non-digit</td></tr>
+                <tr><td>\w</td><td>Word char (a-z, A-Z, 0-9, _)</td></tr>
+                <tr><td>\W</td><td>Non-word character</td></tr>
+                <tr><td>\s</td><td>Whitespace</td></tr>
+                <tr><td>\S</td><td>Non-whitespace</td></tr>
+                <tr><td>[abc]</td><td>Any of a, b, or c</td></tr>
+                <tr><td>[^abc]</td><td>Not a, b, or c</td></tr>
+                <tr><td>[a-z]</td><td>Character range</td></tr>
+              </table>
+            </div>
+            <div class="cheatsheet-section">
+              <h4>Quantifiers</h4>
+              <table class="cheatsheet-table">
+                <tr><td>*</td><td>0 or more</td></tr>
+                <tr><td>+</td><td>1 or more</td></tr>
+                <tr><td>?</td><td>0 or 1 (optional)</td></tr>
+                <tr><td>{n}</td><td>Exactly n times</td></tr>
+                <tr><td>{n,}</td><td>n or more times</td></tr>
+                <tr><td>{n,m}</td><td>Between n and m times</td></tr>
+                <tr><td>*?</td><td>Lazy (non-greedy) *</td></tr>
+                <tr><td>+?</td><td>Lazy (non-greedy) +</td></tr>
+              </table>
+            </div>
+            <div class="cheatsheet-section">
+              <h4>Anchors</h4>
+              <table class="cheatsheet-table">
+                <tr><td>^</td><td>Start of string/line</td></tr>
+                <tr><td>$</td><td>End of string/line</td></tr>
+                <tr><td>\b</td><td>Word boundary</td></tr>
+                <tr><td>\B</td><td>Non-word boundary</td></tr>
+              </table>
+            </div>
+            <div class="cheatsheet-section">
+              <h4>Groups & References</h4>
+              <table class="cheatsheet-table">
+                <tr><td>(abc)</td><td>Capturing group</td></tr>
+                <tr><td>(?:abc)</td><td>Non-capturing group</td></tr>
+                <tr><td>(?&lt;name&gt;)</td><td>Named group</td></tr>
+                <tr><td>\1</td><td>Backreference to group 1</td></tr>
+                <tr><td>(?=abc)</td><td>Positive lookahead</td></tr>
+                <tr><td>(?!abc)</td><td>Negative lookahead</td></tr>
+                <tr><td>(?&lt;=abc)</td><td>Positive lookbehind</td></tr>
+                <tr><td>(?&lt;!abc)</td><td>Negative lookbehind</td></tr>
+              </table>
+            </div>
+            <div class="cheatsheet-section">
+              <h4>Flags</h4>
+              <table class="cheatsheet-table">
+                <tr><td>g</td><td>Global (find all matches)</td></tr>
+                <tr><td>i</td><td>Case insensitive</td></tr>
+                <tr><td>m</td><td>Multiline (^ $ per line)</td></tr>
+                <tr><td>s</td><td>DotAll (. matches \n)</td></tr>
+                <tr><td>u</td><td>Unicode mode</td></tr>
+              </table>
+            </div>
+            <div class="cheatsheet-section">
+              <h4>Replace Tokens</h4>
+              <table class="cheatsheet-table">
+                <tr><td>$&</td><td>Full match</td></tr>
+                <tr><td>$1, $2</td><td>Capture group 1, 2, etc.</td></tr>
+                <tr><td>$`</td><td>Text before match</td></tr>
+                <tr><td>$'</td><td>Text after match</td></tr>
+                <tr><td>$$</td><td>Literal $ sign</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mid-page Ad -->
+    <div class="ad-slot" aria-label="Advertisement" style="margin: 24px 0;">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-2624738239425269"
+           data-ad-slot=""
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- Features -->
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">&#9889;</div>
+        <h3>Real-Time Testing</h3>
+        <p>Matches highlight instantly as you type your pattern</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#127912;</div>
+        <h3>Match Highlighting</h3>
+        <p>Color-coded matches with index, length, and group details</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#128260;</div>
+        <h3>Replace Mode</h3>
+        <p>Live replace preview with full backreference support</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#128274;</div>
+        <h3>100% Private</h3>
+        <p>All processing happens in your browser. No data leaves your device.</p>
+      </div>
+    </div>
+
+    <!-- SEO Content / FAQ -->
+    <section class="seo-content">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h3>What is a regex tester?</h3>
+          <p>A regex tester is a tool that lets you write regular expressions and test them against sample text in real time. It highlights matches, shows capture groups, and helps you debug patterns before using them in your code.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Is my data safe?</h3>
+          <p>Yes. RegexPoint runs entirely in your browser using JavaScript. No data is sent to any server. Your patterns and test strings never leave your device, making it safe for sensitive data.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What regex flags are supported?</h3>
+          <p>RegexPoint supports all standard JavaScript regex flags: g (global), i (case-insensitive), m (multiline), s (dotAll), and u (unicode). Toggle them with the flag buttons next to the pattern input.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I share my regex?</h3>
+          <p>Click the Share button to copy a URL that encodes your regex pattern, flags, and test string. Anyone who opens the link will see your exact setup, making it easy to collaborate or save patterns.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How does regex replace work?</h3>
+          <p>Toggle Replace mode to enter a substitution pattern. Use $1, $2 for capture group references, $& for the full match, and $` or $' for text before/after. The preview updates in real time.</p>
+        </div>
+      </div>
+
+      <h2 style="margin-top: 40px;">About RegexPoint</h2>
+      <p>RegexPoint is a free online regex tester and debugger built for developers who need a fast, reliable way to test regular expressions. Whether you're validating user input, parsing log files, or extracting data from text, this tool gives you everything you need in one place.</p>
+      <p>Features include real-time match highlighting with color-coded results, detailed capture group information with named group support, regex replace with live preview, a plain-English pattern explanation engine, a library of common patterns (email, URL, phone, IP, date), a comprehensive cheatsheet, URL sharing for collaboration, and dark/light theme support.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Built by <a href="https://pointdigital.net" target="_blank" rel="noopener">Point Digital</a></p>
+      <div class="footer-tools">
+        <a href="https://password-generator-five-wheat-24.vercel.app" target="_blank" rel="noopener">PassForge</a>
+        <a href="https://json-formatter-dusky.vercel.app" target="_blank" rel="noopener">JSON Formatter</a>
+        <a href="https://qr-code-generator.vercel.app" target="_blank" rel="noopener">QR Code Generator</a>
+        <a href="https://color-palette-generator.vercel.app" target="_blank" rel="noopener">Color Palette</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+  <script src="ads.js"></script>
+</body>
+</html>

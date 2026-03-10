@@ -1,0 +1,10 @@
+{
+  "name": "RegexPoint - Regex Tester & Debugger",
+  "short_name": "RegexPoint",
+  "description": "Free online regex tester and debugger with real-time match highlighting, capture groups, replace mode, and pattern explanations.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0e17",
+  "theme_color": "#38bdc6",
+  "icons": []
+}
